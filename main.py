@@ -33,8 +33,9 @@ def get_outages():
         if not data:
             return jsonify({"error": "JSON body required"}), 400
 
-        lat = data.args.get("lat")
-        lon = data.args.get("lon")
+        lat = request.args.get("lat")
+        lon = request.args.get("lon")
+        print(lat, lon)
         arcaptcha = data.get("arcaptcha")
         verification_token = data.get("requestverificationtoken", "")
 
@@ -133,7 +134,7 @@ def home():
     shitty_guide = """{
   "message": "Power Outage API",
   "description": "Only needs arcaptcha cookie and verification token!",
-  "bookmarklet": "(function(){const cookies=Object.fromEntries(document.cookie.split('; ').map(c=>c.split('=')));const token=document.querySelector('input[name=\"__RequestVerificationToken\"]')?.value||'Check network tab';const result=JSON.stringify({lat:\"CHANGE_ME\",lon:\"CHANGE_ME\",arcaptcha:cookies.arcaptcha,requestverificationtoken:token},null,2);prompt('Copy this JSON:',result);})();",
+  "bookmarklet": "(() => { const cookies = Object.fromEntries(document.cookie.split('; ').map(c => c.split('='))); const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || document.querySelector('[name*="RequestVerificationToken"]')?.value || 'Check network tab for requestverificationtoken header'; const result = { arcaptcha: cookies.arcaptcha, requestverificationtoken: token }; console.log('=== COPY THIS JSON ==='); console.log(JSON.stringify(result, null, 2)); console.log('=== END JSON ==='); return result; })()",
   "how_to_use": [
     "1. Go to https://shahab.tbtb.ir/public/map/index",
     "2. Open Chrome DevTools (F12) → Console",
